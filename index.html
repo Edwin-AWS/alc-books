@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Adventist Lifestyle Centre Bookstore</title>
+<meta name="description" content="Bibles, devotionals and books for every age from Adventist Lifestyle Centre. Order on WhatsApp or email.">
+<meta name="theme-color" content="#1B4D3E">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Adventist Lifestyle Centre Bookstore"><meta property="og:title" content="Adventist Lifestyle Centre Bookstore"><meta property="og:description" content="Bibles, devotionals and books for every age. Order on WhatsApp or email."><meta property="og:image" content="https://YOUR-SITE-ADDRESS/og-image.jpg"><meta property="og:url" content="https://YOUR-SITE-ADDRESS/"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--g:#1B4D3E;--bg:#F4E9E5;--pink:#F687B3;--gold:#ECC94B;--sans:'Figtree',system-ui,-apple-system,Segoe UI,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:#222;font:400 1rem/1.5 var(--sans)}
+button,input,textarea{font:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+header{position:sticky;top:0;z-index:50;background:var(--g);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 20px}
+.logo{display:block}.logo img{height:60px;width:auto;display:block;border-radius:8px}
+header nav{display:flex;gap:6px 22px;flex-wrap:wrap;justify-content:center}
+header nav a{color:#fff;text-decoration:none;font-weight:700;font-size:.95rem;cursor:pointer}header nav a:hover{text-decoration:underline}
+.ic{display:flex;gap:6px;align-items:center}
+.ic button{position:relative;background:none;border:0;color:#fff;padding:6px;display:grid}
+.ic svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#count{position:absolute;top:-2px;right:-4px;background:#fff;color:var(--g);font:800 .7rem/1 var(--sans);min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center}
+@media(max-width:860px){.logo img{height:46px}header{flex-wrap:wrap}header nav{order:3;width:100%;gap:4px 16px}header nav a{font-size:.85rem}}
+
+.slides{position:relative;display:grid;overflow:hidden;background:#143a2f}
+.slide{grid-area:1/1;position:relative;display:flex;align-items:center;min-height:clamp(440px,31vw,600px);padding:28px max(20px,calc((100vw - 1240px)/2)) 56px;color:#fff;opacity:0;visibility:hidden;transition:opacity .7s,visibility .7s}
+.slide.on{opacity:1;visibility:visible;z-index:2}
+.slide img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(15,50,40,.88) 0%,rgba(15,50,40,.55) 38%,rgba(15,50,40,.05) 75%)}
+.copy{position:relative;z-index:2;max-width:46rem}
+.slide.on .copy{animation:up .8s both}@keyframes up{from{opacity:0;transform:translateY(14px)}}
+.copy h1,.copy h2{margin:0;font-weight:800;line-height:1.08;font-size:clamp(2rem,5.2vw,4.1rem);text-shadow:0 2px 16px rgba(0,0,0,.35)}
+.copy p{font-size:clamp(1.05rem,2.1vw,1.55rem);font-weight:600;line-height:1.3;margin:16px 0 26px;max-width:36rem}
+.copy cite{display:block;font-size:1.1rem;margin-top:12px}
+.sr{display:flex;align-items:center;max-width:560px;background:#fff;border-radius:16px;padding:7px}
+.sr svg{width:22px;height:22px;margin:0 8px 0 12px;stroke:#777;fill:none;stroke-width:2;flex:none}
+.sr input{flex:1;min-width:0;border:0;outline:0;background:none;padding:10px 4px;color:#222;font-size:1rem}
+.sr button{background:var(--g);color:#fff;border:0;border-radius:10px;padding:12px 24px;font-weight:600;font-size:1rem}
+.sp{background:radial-gradient(circle at 88% 15%,rgba(246,135,179,.35),transparent 38%),linear-gradient(120deg,#1B4D3E,#123a2e)}
+.sp .copy{max-width:none;width:100%}
+.ribbon{display:inline-block;background:var(--pink);color:#4a0f26;font-weight:800;padding:5px 16px;border-radius:99px;margin-bottom:12px}
+.sp h2{font-size:clamp(1.8rem,4vw,3rem)}.sp p{margin:8px 0 18px}
+.tiles{display:flex;gap:14px;overflow-x:auto;padding:4px 2px 12px;scroll-snap-type:x proximity}
+.tile{flex:none;width:112px;background:#fff;color:#222;border-radius:14px;padding:10px;scroll-snap-align:start;display:flex;flex-direction:column;gap:2px}
+.tile .cover{height:auto}.tile .n{font-weight:700;font-size:.76rem;line-height:1.25;min-height:3.8em;margin-top:6px}
+.tile .add{padding:7px;font-size:.85rem;margin-top:6px}
+.dots{position:absolute;bottom:14px;left:0;right:0;z-index:5;display:flex;gap:8px;justify-content:center}
+.dots button{width:11px;height:11px;border-radius:50%;border:0;background:rgba(255,255,255,.5);padding:0}.dots button.on{background:#fff;width:28px;border-radius:6px}
+@media(max-width:700px){.sr button{padding:12px 16px}}
+
+h2.t{text-align:center;color:var(--g);font-size:clamp(1.9rem,4vw,3rem);margin:56px 20px 28px;font-weight:800}
+.cats{display:flex;flex-wrap:wrap;justify-content:center;gap:22px 6px;max-width:1240px;margin:auto;padding:0 20px}
+.cats button{background:none;border:0;width:136px;color:#222;font-size:1.05rem;line-height:1.25}
+.cats span{display:grid;place-items:center;width:108px;height:108px;margin:0 auto 12px;transition:transform .25s}
+.cats button:hover span{transform:translateY(-5px) rotate(-3deg)}
+.cats svg{width:66px;height:66px;fill:none;stroke:#222;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+
+.fs{margin:50px 20px 0;color:var(--g);font-size:clamp(1.9rem,4vw,2.6rem);font-weight:800}
+.filters{display:flex;gap:8px;flex-wrap:wrap;padding:14px 20px 0}
+.filters button{background:#fff;color:var(--g);border:1px solid #E8DCD8;border-radius:99px;padding:8px 16px;font-weight:600}.filters button.on{background:var(--g);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px;padding:20px}
+.card{background:#fff;border:1px solid #EEE;border-radius:14px;padding:12px;display:flex;flex-direction:column;position:relative}
+.cover{position:relative;aspect-ratio:9/16;border-radius:10px;overflow:hidden;display:grid;place-items:center;padding:10px;text-align:center;background:var(--c)}
+.cover span{font-weight:800;background:rgba(255,255,255,.75);padding:6px 8px;border-radius:8px;font-size:.95rem}
+.cover img,.cover video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:fi .4s}@keyframes fi{from{opacity:0}}.cover.has span{display:none}
+.tag{position:absolute;top:20px;left:20px;z-index:3;background:var(--pink);color:#4a0f26;font-weight:800;font-size:.72rem;padding:3px 10px;border-radius:99px}
+.card h3{font-size:1rem;margin:12px 0 0}.card p{margin:2px 0;color:#777;font-size:.88rem}
+.price{font-weight:800;color:var(--g)!important;font-size:1.2rem!important;margin:4px 0 8px!important}.price s{color:#999;font-weight:400;font-size:.85rem;margin-left:6px}
+.add{background:var(--g);color:#fff;border:0;border-radius:99px;padding:10px;font-weight:700;width:100%;margin-top:auto}
+.none{grid-column:1/-1;text-align:center;color:#777;padding:30px}
+footer{background:var(--g);color:#fff;padding:36px 20px;margin-top:30px}footer div{max-width:1100px;margin:auto;display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}footer h2{margin:0 0 6px;font-size:1.2rem}footer p{margin:3px 0}footer a{color:#fff}
+
+#veil{position:fixed;inset:0;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .3s;z-index:90}#veil.on{opacity:1;pointer-events:auto}
+#cart{position:fixed;top:0;right:0;bottom:0;width:380px;max-width:100%;background:#fff;z-index:100;display:flex;flex-direction:column;transform:translateX(105%);transition:transform .35s;box-shadow:-10px 0 30px rgba(0,0,0,.2)}#cart.open{transform:none}
+.ch{display:flex;justify-content:space-between;align-items:center;padding:14px 18px}.ch h2{margin:0;color:var(--g)}.ch button{background:none;border:0;font-size:1.8rem;line-height:1}
+#items{flex:1;overflow:auto;padding:0 18px}
+.ci{display:flex;gap:10px;align-items:center;border-bottom:1px solid #eee;padding:10px 0}.ci .th{width:50px;height:62px;border-radius:8px;flex:none;background:var(--c)}
+.ci .q{display:flex;gap:6px;align-items:center;margin-top:4px}.ci .q button{width:26px;height:26px;border-radius:50%;border:1px solid #ddd;background:#fff}
+.cf{padding:12px 18px calc(14px + env(safe-area-inset-bottom));border-top:1px solid #eee;max-height:62vh;overflow:auto}
+.tot{display:flex;justify-content:space-between;font-size:1.15rem;font-weight:800;color:var(--g)}
+.cf h3{margin:12px 0 4px;font-size:1rem}
+.rad{display:block;padding:8px 10px;border:1px solid #eee;border-radius:10px;margin:5px 0}.rad small{display:block;color:#666;font-size:.78rem}
+textarea{width:100%;height:76px;border:1px solid #ddd;border-radius:10px;padding:10px}
+.wa{display:block;width:100%;background:#25D366;color:#111;font-weight:800;border:0;border-radius:99px;padding:14px;margin-top:12px}
+.em{display:block;width:100%;background:var(--g);color:#fff;font-weight:700;border:0;border-radius:99px;padding:12px;margin-top:8px}
+#hint{color:#b3261e;font-size:.85rem;min-height:1.2em;margin:8px 0 0;text-align:center}
+.note{text-align:center;font-size:.78rem;color:#666;margin:6px 0 0}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.open{all:unset;display:block;width:100%;cursor:pointer}.open:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.play{position:absolute;right:8px;bottom:8px;width:34px;height:34px;border-radius:50%;background:rgba(0,0,0,.62)}.play::after{content:"";position:absolute;left:13px;top:9px;border-left:12px solid #fff;border-top:8px solid transparent;border-bottom:8px solid transparent}
+.ask{display:block;width:100%;background:#fff;color:var(--g);border:2px solid var(--g);border-radius:99px;padding:9px;font-weight:700;margin-top:auto}.info .ask{margin-top:10px;padding:11px}
+dialog{border:0;padding:0;width:min(60rem,95vw);max-height:94vh;border-radius:16px;background:#fff;color:#222;overflow:auto}dialog::backdrop{background:rgba(0,0,0,.6)}dialog[open]{animation:fi .25s}
+.dg{display:grid;gap:22px;padding:18px}@media(min-width:760px){.dg{grid-template-columns:1.1fr 1fr;padding:24px}}
+.stage{position:relative;aspect-ratio:9/16;height:min(78vh,660px);max-width:100%;margin:auto;background:#F3E9E5;border-radius:12px;overflow:hidden;display:grid;place-items:center;touch-action:pan-y}
+.stage img,.stage video{width:100%;height:100%;object-fit:contain;animation:fi .3s}.stage video{background:#000}
+.ph{display:grid;place-items:center;width:100%;height:100%;padding:24px;text-align:center;font-weight:800;font-size:1.4rem}
+.gn{position:absolute;top:50%;z-index:3;width:42px;height:42px;margin-top:-21px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:var(--g);font-size:1.5rem;line-height:1}.gn.p{left:8px}.gn.n{right:8px}
+.thumbs{display:flex;gap:8px;margin-top:10px;overflow-x:auto;padding:2px}.thumbs button{flex:none;width:64px;height:64px;border-radius:8px;border:2px solid transparent;padding:0;overflow:hidden;background:#222}.thumbs button.on{border-color:var(--g)}.thumbs img{width:100%;height:100%;object-fit:cover}
+.vt{display:grid;place-items:center;width:100%;height:100%}.vt::after{content:"";border-left:16px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent}
+.info h2{margin:6px 0 4px;color:var(--g);font-size:1.8rem;line-height:1.15}.info .pr{font-size:1.5rem;font-weight:800;color:var(--g);margin:8px 0}.info .pr s{font-size:1rem;font-weight:400;color:#999;margin-left:8px}.info .cat{color:#777}
+.info .add{margin-top:14px;padding:13px}
+.dx{position:sticky;top:8px;float:right;margin:8px 8px -46px 0;z-index:6;width:38px;height:38px;border-radius:50%;border:0;background:var(--g);color:#fff;font-size:1.4rem;line-height:1}
+.stage img{cursor:zoom-in;transition:transform .25s}.stage img.zm{transform:scale(2.4);cursor:zoom-out}.tile .add{font-size:.78rem;padding:6px}
+.sw{display:flex;align-items:center;gap:7px;margin:6px 0 0;flex-wrap:wrap}.dot{width:24px;height:24px;border-radius:50%;border:2px solid #fff;background:var(--h);box-shadow:0 0 0 1px #cfc6c1;padding:0}.dot.on{box-shadow:0 0 0 2px var(--g)}.sw span{font-size:.8rem;color:#666;margin-left:3px}.cover[style*="--c"]{background:var(--c)}
+.oos .cover,.oos h3,.oos .price{opacity:.5}.oos .cover{filter:grayscale(1)}.tag.out{background:#555;color:#fff}.dot.x{opacity:.45;position:relative}.dot.x::after{content:"";position:absolute;left:1px;right:1px;top:50%;border-top:2px solid #b3261e;transform:rotate(-45deg)}
+.tag.low{background:#F6C84C;color:#4a3300}.info .low{color:#a35a00;font-weight:700;margin:2px 0}
+</style></head><body>
+<header>
+<a class="logo" href="#top"><img src="logo.jpg" alt="Adventist Lifestyle Centre bookstore"></a>
+<nav aria-label="Main"><a href="#top">Home</a><a data-nav="bibles">Bibles</a><a data-nav="devotionals">Devotionals</a><a data-nav="gifts">Gifts</a><a data-nav="journals">Journals</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+<div class="ic"><button id="sBtn" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
+<button id="cBtn" aria-label="Open cart"><svg viewBox="0 0 24 24"><path d="M3 4h3l2.4 11h10l2-8H7"/><circle cx="9.5" cy="19.5" r="1.3"/><circle cx="17.5" cy="19.5" r="1.3"/></svg><b id="count">0</b></button></div>
+</header>
+<section class="slides" id="top" aria-roledescription="carousel" aria-label="Featured">
+<div class="slide on"><img class="bg" data-dawn alt="" style="object-position:50% 42%"><div class="shade"></div><div class="copy">
+<h2>&ldquo;For God, who commanded the light to shine out of darkness&hellip;&rdquo;</h2><cite>2 Corinthians 4:6 (KJV)</cite></div></div>
+<div class="slide"><img class="bg" data-hero alt=""><div class="shade"></div><div class="copy">
+<h1>Faith, Beauty &amp; the Word of God!</h1><p>Beautiful Bibles for every woman, every age and every spiritual journey.</p>
+<form class="sr" id="sf"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="search" placeholder="Search Bibles, devotionals, gifts..." aria-label="Search"><button>Search</button></form></div></div>
+<div class="slide sp"><div class="copy"><span class="ribbon">Special Offer</span><h2>Combos</h2><p>Strength Combo: save R100. Grace Combo: save R20.</p><div class="tiles" data-sp="combo"></div></div></div>
+<div class="slide sp"><div class="copy"><span class="ribbon">Special Offer</span><h2>Bibles on special</h2><p>Save up to R200 on kids&rsquo; Bibles, creative Bibles and adult Bibles.</p><div class="tiles" data-sp="bibles"></div></div></div>
+<div class="slide sp"><div class="copy"><span class="ribbon">Special Offer</span><h2>Little books, little prices</h2><p>Devotionals and activity fun for kids, and 365 Things for him and for her, from just R20.</p><div class="tiles" data-sp="little"></div></div></div>
+<div class="dots" id="dots"></div>
+</section>
+<h2 class="t">Shop by Category</h2>
+<div class="cats" id="cats"></div>
+<h2 class="fs" id="shop">Full Shop</h2>
+<div class="filters" id="filters"></div>
+<main class="grid" id="grid"></main>
+<footer><div><section id="about"><h2>About ALC Bookstore</h2><p>The bookstore of Adventist Lifestyle Centre. Bibles, devotionals and books for toddlers, boys, girls, teens and adults.</p></section>
+<section id="contact"><h2>Contact</h2><p>WhatsApp: <a href="https://wa.me/27765471961">+2776 547 1961</a></p><p>Email: <a href="mailto:alc.sales@outlook.com">alc.sales@outlook.com</a></p><p>No online payment. We confirm every order with you on WhatsApp or by email.</p></section></div></footer>
+<div id="veil"></div>
+<aside id="cart" aria-label="Your Cart"><div class="ch"><h2>Your Cart</h2><button id="close" aria-label="Close">&times;</button></div>
+<div id="items"></div>
+<div class="cf"><div class="tot"><span>Subtotal</span><span id="sub">R0</span></div>
+<h3>Delivery Options (required)</h3>
+<label class="rad"><input type="radio" name="opt" value="Delivery"> Delivery<small>We deliver. Add your address below.</small></label>
+<label class="rad"><input type="radio" name="opt" value="Pickup"> Pickup<small>Collect from us. We confirm the location.</small></label>
+<label class="rad"><input type="radio" name="opt" value="Meet Up"> Meet Up<small>We agree a place and time with you.</small></label>
+<h3>Instructions</h3><textarea id="ins" placeholder="e.g. Delivery: 123 Main Rd, leave at gate. Meet Up: Town, Saturday 10am. Pickup: Friday..."></textarea>
+<button class="wa" id="wa">Checkout on WhatsApp +2776 547 1961</button>
+<button class="em" id="em">Or email your order to alc.sales@outlook.com</button>
+<p id="hint" role="alert"></p><p class="note">We confirm your order and Meet Up, Pickup or Delivery on WhatsApp or email.</p></div></aside>
+<dialog id="dlg" aria-label="Item details"></dialog>
+<script>
+const HERO="hero.jpg",DAWN="dawn.jpg",WA="27765471961",MAIL="alc.sales@outlook.com";
+document.querySelectorAll("[data-hero]").forEach(i=>{i.src=HERO;i.onerror=()=>i.remove()});
+document.querySelectorAll("[data-dawn]").forEach(i=>{i.src=DAWN;i.onerror=()=>i.remove()});
+let P=[{"slug":"god-loves-me-199","name":"God Loves Me Bible","cat":"Toddlers","price":199,"color":"#F9C6D3","desc":"For toddlers, ages 0–4."},
+{"slug":"nlt-elephant-hardcover-200","name":"NLT Elephant Hardcover Bible","cat":"Young Boys","price":200,"color":"#BEE3F8","was":259,"desc":"Hardcover with an elephant illustration. For boys."},
+{"slug":"nlt-blue-elephant-flex-359","name":"NLT Blue Elephant Flexcover","cat":"Young Boys","price":359,"color":"#90CDF4","desc":"Blue flexcover. For older boys, ages 7–12."},
+{"slug":"kjv-kids-brown-lion-600","name":"KJV Kids Bible Brown Lion","cat":"Young Boys","price":600,"color":"#D6A05E","desc":"Brown lion cover. For boys."},
+{"slug":"nlt-pink-deer-flexcover-300","name":"NLT Pink Deer Flexcover","cat":"Young Girls","price":300,"color":"#FBB6CE","was":359,"desc":"Pink flexcover. For older girls, ages 7–12."},
+{"slug":"kjv-kids-pink-hearts-600","name":"KJV Kids Bible Pink Hearts","cat":"Young Girls","price":600,"color":"#F687B3","was":649,"desc":"Pink kids Bible. For girls."},
+{"slug":"nlt-pink-deer-hardcover-259","name":"NLT Pink Deer Hardcover Bible","cat":"Young Girls","price":259,"color":"#F9A8D4","desc":"Pink hardcover. For girls."},
+{"slug":"kjv-grey-lion-260","name":"KJV Grey Lion Faux Leather Compact Bible","cat":"Boys & Girls","price":260,"color":"#A0AEC0","desc":"Grey faux leather, compact. Available on order.","tags":["Men's Bibles","Adults"]},
+{"slug":"kjv-kids-teal-mountains-449","name":"KJV Kids Bible Teal Mountains Hardcover","cat":"Boys & Girls","price":449,"color":"#4FD1C5","desc":"Teal mountains hardcover. For boys and girls, ages 6–15."},
+{"slug":"niv-kids-economy-150","name":"NIV Kids Economy Bible","cat":"Boys & Girls","price":150,"color":"#FBD38D","desc":"Economy Bible for girls and boys, ages 6–15."},
+{"slug":"nkjv-study-kids-999","name":"NKJV Study Bible for Kids","cat":"Boys & Girls","price":999,"color":"#68D391","desc":"Study Bible for ages 6–15."},
+{"slug":"nkjv-study-hardcover-499","name":"NKJV Study Bible Hardcover","cat":"Boys & Girls","price":499,"color":"#2F855A","desc":"Hardcover study Bible for ages 6–15."},
+{"slug":"nlt-inspire-699","name":"NLT Inspire Bible","cat":"Teens","price":699,"color":"#F6AD55","desc":"For teen girls and above.","tags":["Women's Bibles"]},
+{"slug":"nlt-inspire-650","name":"NLT Inspire Bible for Young Ladies","cat":"Teens","price":650,"color":"#FC8181","desc":"For young ladies. In magenta pink or blush pink.","cols":[{"k":"magenta-pink","n":"Magenta pink","x":"#D81B7A"},
+{"k":"blush-pink","n":"Blush pink","x":"#F3C9CF"}],"tags":["Women's Bibles"]},
+{"slug":"kjv-my-promise-550","name":"KJV My Promise Bible","cat":"Teens","price":550,"color":"#F6E05E","desc":"KJV My Promise Bible in pink or blue.","cols":[{"k":"pink","n":"Pink","x":"#F4A6C0"},
+{"k":"blue","n":"Blue","x":"#5B8FD6"}],"tags":["Women's Bibles"]},
+{"slug":"esv-standard-250","name":"ESV Standard Edition","cat":"Adults","price":250,"color":"#90CDF4","desc":"ESV Standard Edition in magenta pink, teal, black or brown.","cols":[{"k":"magenta-pink","n":"Magenta pink","x":"#D81B7A"},
+{"k":"teal","n":"Teal","x":"#2E9C94"},
+{"k":"black","n":"Black","x":"#222222"},
+{"k":"brown","n":"Brown","x":"#7A4E2D"}],"tags":["Teens","Women's Bibles","Men's Bibles"]},
+{"slug":"kjv-giant-pink-550","name":"KJV Giant Print Bible, Pink","cat":"Adults","price":550,"color":"#FBB6CE","desc":"Giant print, pink.","tags":["Women's Bibles"]},
+{"slug":"kjv-pink-faux-large-600","name":"KJV Pink Faux Leather Large Print Bible","cat":"Adults","price":600,"color":"#F687B3","desc":"Pink faux leather, large print. For ladies.","tags":["Women's Bibles"]},
+{"slug":"kjv-giant-black-550","name":"KJV Giant Print Bible, Black","cat":"Adults","price":550,"color":"#2D3748","desc":"Giant print, black.","tags":["Men's Bibles"]},
+{"slug":"kjv-giant-brown-550","name":"KJV Giant Print Bible, Brown","cat":"Adults","price":550,"color":"#975A16","desc":"Giant print, brown.","tags":["Men's Bibles"]},
+{"slug":"kjv-his-hers-1100","name":"KJV Bibles His and Hers","cat":"Adults","price":1100,"color":"#E53E3E","was":1200,"desc":"A couples’ set of two Bibles."},
+{"slug":"maxwell-leadership-1800","name":"NKJV Maxwell Leadership Bible, 3rd Edition","cat":"Adults","price":1800,"color":"#1A365D","desc":"By John C. Maxwell. Includes leadership profiles, mentoring and influence notes, and an index to leadership principles.","tags":["Men's Bibles"]},
+{"slug":"nkjv-thomas-nelson-study-900","name":"NKJV Thomas Nelson Study Bible","cat":"Adults","price":900,"color":"#2B6CB0","desc":"Brown study Bible, red letter edition.","tags":["Men's Bibles"]},
+{"slug":"amplified-study-1500","name":"Amplified Study Bible","cat":"Adults","price":1500,"color":"#6B46C1","was":1700,"desc":"Study Bible.","tags":["Men's Bibles"]},
+{"slug":"kjv-amplified-1000","name":"Amplified Bible, Burgundy","cat":"Adults","price":1000,"color":"#822727","was":1200,"desc":"Burgundy cover.","tags":["Men's Bibles"]},
+{"slug":"strength-combo-400","name":"Strength Combo","cat":"Combos & Little Books","price":400,"color":"#DD6B20","was":500,"desc":"One NLT or ESV standard Bible, a sticky notepad, a devotional, a highlighter, a pen and handwipes."},
+{"slug":"grace-combo-130","name":"Grace Combo","cat":"Combos & Little Books","price":130,"color":"#38B2AC","was":150,"desc":"A journal, a mini devotional, a sticky notepad, a highlighter, a pen and handwipes.","tags":["Women's Bibles"]},
+{"slug":"365-things-20","name":"365 Things Every Man / Woman Should Know","cat":"Combos & Little Books","price":20,"color":"#E4D6DA","desc":"A small book for men and a small book for women, R20 each. Tell us in your order instructions how many of each you would like."},
+{"slug":"mini-devotionals-kids-50","name":"Mini Devotionals for Kids","cat":"Combos & Little Books","price":50,"color":"#48BB78","desc":"Mini devotionals for children."},
+{"slug":"bible-story-activity-book-25","name":"Bible Story Activity Fun Book","cat":"Combos & Little Books","price":25,"color":"#ECC94B","desc":"A Bible story activity book for children."},
+{"slug":"strength-combo-niv","name":"Strength Combo NIV","cat":"Combos & Little Books","price":0,"color":"#C4CFE4","desc":"The Strength Combo with an NIV Bible. Please check availability before ordering."},
+{"slug":"promise-creative-combo-630","name":"My Promise & My Creative Combo","cat":"Combos & Little Books","price":630,"color":"#E3D5F3","desc":"Includes a pen, a journal, a highlighter and a sticky notepad."},
+{"slug":"my-creative-girls","name":"ESV My Creative Bible for Girls","cat":"Young Girls","price":450,"was":500,"color":"#E3D5F3","tags":["Teens","Women's Bibles"],"cols":[{"k":"purple","n":"Purple","x":"#8E5BB5","p":450,"w":500},
+{"k":"magenta-pink","n":"Magenta pink","x":"#D81B7A","p":450,"w":500},
+{"k":"pink","n":"Pink","x":"#F4A6C0","p":499,"w":0}],"desc":"My Creative Bible for Girls. Purple and magenta pink R450 (was R500), pink R499."},
+{"slug":"nlt-hardcover-250","name":"NLT Hardcover Bible","cat":"Adults","price":250,"color":"#F7B3C8","cols":[{"k":"magenta-pink","n":"Magenta pink","x":"#D81B7A"},
+{"k":"white","n":"White","x":"#FFFFFF"},
+{"k":"black","n":"Black","x":"#222222"}],"desc":"NLT hardcover Bible in magenta pink, white or black."},
+{"slug":"kjv-deluxe-gift-brown-600","name":"KJV Deluxe Gift Bible, Brown","cat":"Adults","price":600,"color":"#E3CCB2","tags":["Men's Bibles"],"desc":"Brown faux leather cover. Part of the His and Hers set."},
+{"slug":"niv-wildflower-flexcover","name":"NIV Wildflower Flexcover Bible","cat":"NIV Bibles","price":0,"color":"#FBCDBD","desc":"NIV Bible. Please check availability and price with us."},
+{"slug":"niv-floral-flexcover","name":"NIV Floral Flexcover Bible","cat":"NIV Bibles","price":0,"color":"#F7B3C8","desc":"NIV Bible. Please check availability and price with us."},
+{"slug":"niv-hills-valleys-flexcover","name":"NIV Hills & Valleys Flexcover Bible","cat":"NIV Bibles","price":0,"color":"#BFE3DD","desc":"NIV Bible. Please check availability and price with us."},
+{"slug":"niv-steel-blue-vinyl","name":"NIV Steel Blue Vinyl Bible","cat":"NIV Bibles","price":0,"color":"#C3DAF0","desc":"NIV Bible. Please check availability and price with us."},
+{"slug":"niv-linen-calm-green","name":"NIV Linen Feel Calm Green Bible","cat":"NIV Bibles","price":0,"color":"#BFE3DD","desc":"NIV Bible. Please check availability and price with us."},
+{"slug":"niv-bible","name":"NIV Bible","cat":"NIV Bibles","price":0,"color":"#D9DBDF","cols":[{"k":"white","n":"White","x":"#FFFFFF"},
+{"k":"magenta-pink","n":"Magenta pink","x":"#D81B7A"},
+{"k":"pink","n":"Pink","x":"#F4A6C0"},
+{"k":"black","n":"Black","x":"#222222"}],"desc":"NIV Bible in white, magenta pink, pink or black. Please check availability and price with us."}];const BUILTIN=P;const SHEET_URL="";const CSV_FILE="products.csv";let mediaOn=false;
+const PRIMARY0=["Toddlers","Young Boys","Young Girls","Boys & Girls","Teens","Adults","Combos & Little Books","NIV Bibles"];
+const PILLS0=["Toddlers","Young Boys","Young Girls","Boys & Girls","Teens","Adults","Women's Bibles","Men's Bibles","Combos & Little Books","NIV Bibles"];
+let PRIMARY=PRIMARY0,PILLS=PILLS0;
+function setCats(){const x=[...new Set(P.map(p=>p.cat))].filter(c=>!PRIMARY0.includes(c));PRIMARY=[...PRIMARY0,...x];PILLS=[...PILLS0,...x]}
+const R=n=>"R"+n.toLocaleString("en-ZA").replace(/\s/g," "),$=s=>document.querySelector(s);
+const by=s=>P.find(p=>p.slug==s),SEL={};
+const colOf=(p,c)=>p.cols?(p.cols.find(x=>x.k==(c||SEL[p.slug]))||p.cols[0]):null;
+const pv=(p,c)=>{const x=colOf(p,c);return x&&x.p!=null?{price:x.p,was:x.w||0}:{price:p.price,was:p.was||0}};
+const stOf=(p,c)=>{const x=colOf(p,c),s=((x&&x.s)||p.st||"").toLowerCase();return s.includes("out")||s.includes("sold")?"out":(!pv(p,c).price||s.includes("check"))?"ask":"in"};
+const lf=(p,c)=>{const x=colOf(p,c),m=/(\d+)\s*left/i.exec((x&&x.s)||p.st||"");return m?+m[1]:0};
+const tint=h=>{const n=parseInt(h.slice(1),16),m=v=>Math.round(v+(255-v)*.6);return`rgb(${m(n>>16)},${m(n>>8&255)},${m(n&255)})`};
+const bg=(p,c)=>{const x=colOf(p,c);return x?tint(x.x):p.color};
+const ckey=p=>p.cols?colOf(p).k:"";
+const pr=v=>v.price?`${R(v.price)}${v.was?`<s>${R(v.was)}</s>`:""}`:"Check availability";
+const cover=(p,c)=>`<div class="cover" data-slug="${p.slug}" data-c="${c||""}" style="--c:${bg(p,c)}"><span>${p.name}</span></div>`;
+const sw=p=>p.cols?`<div class="sw" role="group" aria-label="Colour">${p.cols.map(x=>`<button class="dot${x.k==colOf(p).k?" on":""}${stOf(p,x.k)=="out"?" x":""}" data-col="${x.k}" data-for="${p.slug}" style="--h:${x.x}" aria-label="${x.n}" title="${x.n}"></button>`).join("")}<span>${colOf(p).n}</span></div>`:"";
+const MQ={},VQ={};
+const pImg=s=>new Promise(r=>{const i=new Image();i.onload=()=>r(s);i.onerror=()=>r(null);i.src=s});
+let ext0="webp";
+async function pSlot(b){for(const e of [ext0,...["webp","jpg","jpeg","png"].filter(x=>x!=ext0)]){const r=await pImg(b+"."+e);if(r){ext0=e;return r}}return null}
+async function pVid(s){try{const r=await fetch(s,{method:"HEAD"});return r.ok&&/video|octet/.test(r.headers.get("content-type")||"")?s:null}catch(e){return new Promise(res=>{const v=document.createElement("video");v.preload="metadata";v.onloadedmetadata=()=>res(s);v.onerror=()=>res(null);v.src=s;setTimeout(()=>res(null),4000)})}}
+async function imgs(I,np){if(np!=null)return(await Promise.all(Array.from({length:np},(_,i)=>pSlot(i?`${I}-image-0${i}`:I+"-cover")))).filter(Boolean);const o=[],c=pSlot(I+"-cover");for(let n=1;n<=6;n++){const r=await pSlot(`${I}-image-0${n}`);if(!r)break;o.push(r)}const cv=await c;return cv?[cv,...o]:o}
+function media(p,c){const b=p.slug+(p.cols?"-"+colOf(p,c).k:"");
+VQ[p.slug]=VQ[p.slug]||(p.v===false?Promise.resolve(null):p.v===true?Promise.resolve(`media/videos/${p.slug}-video.mp4`):pVid(`media/videos/${p.slug}-video.mp4`));
+return MQ[b]||(MQ[b]=(async()=>{const I="media/images/"+b,x=colOf(p,c),np=x&&x.np!=null?x.np:p.np;const[im,v]=await Promise.all([imgs(I,np),VQ[p.slug]]);return[...im.map(s=>({t:"i",s})),...(v?[{t:"v",s:v}]:[])]})())}
+function fill(el,p,c){if(!mediaOn)return;media(p,c).then(m=>{if(!m.length||el.dataset.f)return;el.dataset.f=1;const x=m[0];let n;if(x.t=="i"){n=new Image();n.alt="";n.src=x.s}else{n=document.createElement("video");n.muted=true;n.playsInline=true;n.preload="metadata";n.src=x.s+"#t=0.1"}el.append(n);if(x.t=="v")el.insertAdjacentHTML("beforeend",'<i class="play"></i>');el.classList.add("has")})}
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){cio.unobserve(e.target);fill(e.target,by(e.target.dataset.slug),e.target.dataset.c)}}),{rootMargin:"300px"});
+function watch(){document.querySelectorAll(".cover[data-slug]:not([data-w])").forEach(e=>{e.dataset.w=1;cio.observe(e)})}
+const btn=(p,s)=>s=="in"?`<button class="add" data-add="${p.slug}">Add to Cart</button>`:s=="out"?`<button class="ask" data-notify="${p.slug}">Tell me when it is back</button>`:`<button class="ask" data-ask="${p.slug}">Check availability</button>`;
+function card(p){const v=pv(p),s=stOf(p);return`<div class="card${s=="out"?" oos":""}" data-s="${p.slug}">${s=="out"?'<span class="tag out">Out of stock</span>':lf(p)&&s=="in"?`<span class="tag low">Only ${lf(p)} left</span>`:v.was&&s=="in"?'<span class="tag">Special offer</span>':""}<button class="open" data-open="${p.slug}" aria-label="${p.name}, details">${cover(p,ckey(p))}</button><h3>${p.name}</h3><p>${p.cat}</p>${sw(p)}<p class="price">${pr(v)}</p>${btn(p,s)}</div>`}
+function refresh(s){const el=document.querySelector(`.card[data-s="${s}"]`);if(el){el.outerHTML=card(by(s));watch()}}
+const S={cat:"All",q:"",fn:null};
+function match(p,q){return(S.cat=="All"||p.cat==S.cat||(p.tags||[]).includes(S.cat))&&(!S.fn||S.fn(p))&&(!q||(p.name+" "+p.cat+" "+(p.cols||[]).map(x=>x.n).join(" ")).toLowerCase().includes(q))}
+function render(){const q=S.q.trim().toLowerCase();const src=S.cat=="All"?PRIMARY.flatMap(g=>P.filter(p=>p.cat==g)):P;
+$("#grid").innerHTML=src.filter(p=>match(p,q)).map(card).join("")||'<p class="none">No matches. Try another word or choose All Products.</p>';watch()}
+function pills(){$("#filters").innerHTML=["All",...PILLS].map(c=>`<button data-cat="${c}" class="${S.cat==c&&!S.fn?"on":""}">${c=="All"?"All Products":c}</button>`).join("")}
+const ICO=[
+["Women's Bibles","#F1D5D8","50% 50% 46% 54%/56% 46% 54% 44%",'<path d="M32 17c-7-4-15-4-23-2v35c8-2 16-2 23 2 7-4 15-4 23-2V15c-8-2-16-2-23 2zM32 17v35"/><path d="M14 23h12M14 29h12M14 35h12M14 41h12M38 23h12M38 29h12M38 35h12M38 41h12"/>',{cat:"Women's Bibles"}],
+["Men's Bibles","#D5DDE3","48% 52% 50% 50%/52% 48% 52% 48%",'<path d="M16 10h30a4 4 0 0 1 4 4v40H20a4 4 0 0 1-4-4z"/><path d="M16 50a4 4 0 0 1 4-4h30M33 17v15M26 23h14"/>',{cat:"Men's Bibles"}],
+["Creative / Journaling Bibles","#D2DCC9","46% 54% 52% 48%/52% 48% 54% 46%",'<path d="M9 55l3-11L37 17l8 7L20 52zM33 21l8 7M12 44l8 7"/><g transform="translate(48 45)"><circle r="3"/>'+[0,60,120,180,240,300].map(a=>`<circle cy="-6" r="4" transform="rotate(${a})"/>`).join("")+'</g>',{fn:p=>/creative|inspire/i.test(p.name)}],
+["Promise Bibles","#E4D6DA","54% 46% 50% 50%/48% 54% 46% 52%",'<g transform="translate(33 28)">'+[0,51,103,154,206,257,309].map(a=>`<circle cy="-11" r="7" transform="rotate(${a})"/>`).join("")+'<circle r="5"/></g><path d="M30 47l-3 10M27 51c-7 1-10-4-9-8 6-1 9 3 9 8z"/>',{fn:p=>/promise/i.test(p.name)}],
+["Promise Bibles","#F2D8D4","48% 52% 54% 46%/50% 50% 50% 50%",'<path d="M32 53C11 39 7 25 17 17c6-4 12-1 15 5 3-6 9-9 15-5 10 8 6 22-15 36z"/>',{fn:p=>/promise/i.test(p.name)}],
+["Kids & Teens","#D2DCC9","52% 48% 46% 54%/46% 56% 44% 54%",'<path d="M32 26C25 10 9 12 9 25c0 8 8 11 15 8-7 4-6 15 5 15 7 0 3-9 3-14zM32 26c7-16 23-14 23-1 0 8-8 11-15 8 7 4 6 15-5 15-7 0-3-9-3-14zM32 22v22M30 20c-2-4-4-6-7-7M34 20c2-4 4-6 7-7"/>',{fn:p=>["Toddlers","Young Boys","Young Girls","Boys & Girls","Teens"].includes(p.cat)}],
+["Devotionals","#E8DDD1","50% 50% 52% 48%/54% 46% 54% 46%",'<path d="M16 44a16 16 0 0 1 32 0z" fill="#EBB5BB"/><path d="M6 44h52M32 14v8M13 22l5 5M51 22l-5 5M7 34l7 3M57 34l-7 3"/>',{fn:p=>/devotional|365/i.test(p.name)}],
+["Study Bibles","#E4D6DA","46% 54% 50% 50%/50% 46% 54% 50%",'<rect x="35" y="14" width="22" height="30" rx="2"/><path d="M35 20h-5v24h5"/><circle cx="17" cy="40" r="7"/><circle cx="33" cy="40" r="7"/><path d="M24 40h2M10 40l-4-3"/>',{fn:p=>/study|maxwell/i.test(p.name)}]];
+$("#cats").innerHTML=ICO.map((c,i)=>`<button data-ic="${i}"><span style="background:${c[1]};border-radius:${c[2]}"><svg viewBox="0 0 64 64" aria-hidden="true">${c[3]}</svg></span>${c[0]}</button>`).join("");
+const toShop=()=>$("#shop").scrollIntoView();
+const NAV={bibles:p=>p.cat!="Combos & Little Books",devotionals:p=>/devotional|365/i.test(p.name),gifts:p=>p.cat=="Combos & Little Books",journals:p=>/creative|inspire/i.test(p.name)};
+$("#sf").onsubmit=e=>{e.preventDefault();S.q=$("#search").value;S.cat="All";S.fn=null;pills();render();toShop()};
+$("#search").oninput=e=>{S.q=e.target.value;render()};
+$("#sBtn").onclick=()=>{go(1);scrollTo(0,0);setTimeout(()=>$("#search").focus(),300)};
+const tile=p=>{const v=pv(p);return`<div class="tile"><button class="open" data-open="${p.slug}" aria-label="${p.name}, details">${cover(p,ckey(p))}</button><div class="n">${p.name}</div><div class="price" style="margin:2px 0 0!important;font-size:1rem!important;font-weight:800;color:var(--g)">${pr(v)}</div>${p.cols?`<button class="add" data-open="${p.slug}">Choose colour</button>`:btn(p,stOf(p))}</div>`};
+const SPD={combo:["strength-combo-400","grace-combo-130"],little:["bible-story-activity-book-25","mini-devotionals-kids-50","365-things-20"]};
+function buildSpecials(){const L={combo:SPD.combo,little:SPD.little,bibles:P.filter(p=>p.cat!="Combos & Little Books"&&stOf(p)!="out"&&(pv(p).was||(p.cols||[]).some(x=>x.w))).map(p=>p.slug)};document.querySelectorAll("[data-sp]").forEach(t=>t.innerHTML=L[t.dataset.sp].map(by).filter(Boolean).map(tile).join(""));watch()}
+const sl=[...document.querySelectorAll(".slide")];let cur=0,tm;
+$("#dots").innerHTML=sl.map((_,i)=>`<button aria-label="Slide ${i+1}" data-dot="${i}"></button>`).join("");
+function go(n){cur=(n+sl.length)%sl.length;sl.forEach((s,i)=>{s.classList.toggle("on",i==cur);s.inert=i!=cur});document.querySelectorAll("[data-dot]").forEach((d,i)=>d.classList.toggle("on",i==cur))}
+function auto(){clearInterval(tm);if(!matchMedia("(prefers-reduced-motion:reduce)").matches)tm=setInterval(()=>go(cur+1),7000)}
+$("#dots").onclick=e=>{const d=e.target.closest("[data-dot]");if(d){go(+d.dataset.dot);auto()}};
+const sc=$(".slides");sc.onmouseenter=()=>clearInterval(tm);sc.onmouseleave=auto;sc.addEventListener("focusin",()=>clearInterval(tm));
+let x0=null;sc.addEventListener("pointerdown",e=>x0=e.clientX);sc.addEventListener("pointerup",e=>{if(x0!=null&&Math.abs(e.clientX-x0)>60){go(cur+(e.clientX<x0?1:-1));auto()}x0=null});
+let cart={};try{cart=JSON.parse(localStorage.getItem("alc-cart4")||"{}")}catch(e){}
+const ci=k=>{const[s,c]=k.split(":");const p=by(s);if(!p)return null;const v=pv(p,c);return{p,c,v,name:p.name+(p.cols?` (${colOf(p,c).n})`:"")}};
+cart=Object.fromEntries(Object.entries(cart).filter(([k])=>{const r=ci(k);return r&&r.v.price&&stOf(r.p,r.c)=="in"}));
+const lines=()=>Object.keys(cart).map(k=>{const r=ci(k);return`- ${r.name} x${cart[k]} — ${R(cart[k]*r.v.price)}`}).join("\n");
+const total=()=>Object.keys(cart).reduce((a,k)=>a+cart[k]*ci(k).v.price,0);
+function draw(){const ks=Object.keys(cart);
+$("#items").innerHTML=ks.map(k=>{const r=ci(k),q=cart[k];return`<div class="ci"><div class="th" style="--c:${bg(r.p,r.c)}"></div><div style="flex:1"><b>${r.name}</b><div class="q"><button data-q="${k}" data-d="-1" aria-label="Fewer">&minus;</button>${q}<button data-q="${k}" data-d="1" aria-label="More">+</button><button data-rm="${k}" style="width:auto;border:0;text-decoration:underline;color:#777;margin-left:6px">Remove</button></div></div><b>${R(q*r.v.price)}</b></div>`}).join("")||'<p style="color:#777">Your cart is empty.</p>';
+$("#count").textContent=ks.reduce((a,k)=>a+cart[k],0);$("#sub").textContent=R(total());
+try{localStorage.setItem("alc-cart4",JSON.stringify(cart))}catch(e){}}
+function addCart(s){const p=by(s);if(stOf(p)!="in")return false;const k=s+(p.cols?":"+colOf(p).k:""),n=lf(p);if(n&&(cart[k]||0)>=n)return false;cart[k]=(cart[k]||0)+1;draw();return true}
+function order(ch){const o=(document.querySelector("[name=opt]:checked")||{}).value,h=$("#hint");
+if(!Object.keys(cart).length){h.textContent="Your cart is empty. Add an item first.";return}
+if(!o){h.textContent="Please choose Delivery, Pickup or Meet Up.";return}
+h.textContent="";const body=`Hi ALC Bookstore! New order:\n${lines()}\nSubtotal: ${R(total())}\nOption: ${o}\nInstructions for ${o}: ${$("#ins").value.trim()||"-"}`;
+if(ch=="wa")window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(body),"_blank");
+else location.href=`mailto:${MAIL}?subject=${encodeURIComponent("New Order - ALC Bookstore - "+R(total())+" - "+o)}&body=${encodeURIComponent(body+"\n\nName:\nPhone:")}`}
+$("#wa").onclick=()=>order("wa");$("#em").onclick=()=>order("em");
+const oc=o=>{$("#cart").classList.toggle("open",o);$("#veil").classList.toggle("on",o)};
+$("#cBtn").onclick=()=>oc(true);$("#close").onclick=$("#veil").onclick=()=>oc(false);
+const lnk=s=>/^https?:/.test(location.href)?`\n— Link: ${location.href.split("#")[0]}#${s}`:"";
+const wa=t=>window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(t),"_blank");
+function ask(s,note){const p=by(s),v=pv(p),x=colOf(p);wa(`${note?"Hello, please let me know when this is back in stock.":"Hello, is this available?"}\n\n— Item: ${p.name}\n${x?`— Colour: ${x.n}\n`:""}— Ref: ${s}${x?"-"+x.k:""}\n— Category: ${p.cat}${note?"":`\n— Price: ${v.price?R(v.price):"not listed"}`}${lnk(s)}\n(Sent from the ALC Bookstore website)`)}
+const dlg=$("#dlg");let G=null,gx=null;
+function stage(){const p=by(G.s),m=G.m,x=m[G.k],o=$("#stg"),v=o.querySelector("video");if(v)v.pause();
+o.innerHTML=(!x?`<div class="ph" style="background:${bg(p)}">${p.name}</div>`:x.t=="i"?`<img src="${x.s}" alt="${p.name}">`:`<video src="${x.s}" controls playsinline preload="auto"></video>`)+(m.length>1?'<button class="gn p" data-g="-1" aria-label="Previous">&lsaquo;</button><button class="gn n" data-g="1" aria-label="Next">&rsaquo;</button>':"");
+$("#thumbs").innerHTML=m.length>1?m.map((y,j)=>`<button data-gk="${j}" class="${j==G.k?"on":""}" aria-label="${y.t=="i"?"Photo":"Video"} ${j+1}">${y.t=="i"?`<img src="${y.s}" alt="">`:'<span class="vt"></span>'}</button>`).join(""):""}
+function view(){const p=by(G.s),v=pv(p);dlg.innerHTML=`<button class="dx" data-x aria-label="Close">&times;</button><div class="dg"><div><div class="stage" id="stg"></div><div class="thumbs" id="thumbs"></div></div><div class="info"><span class="cat">${p.cat}</span><h2>${p.name}</h2><div class="pr">${pr(v)}</div>${lf(p)&&stOf(p)=="in"?`<p class="low">Only ${lf(p)} left</p>`:""}${sw(p)}<p>${p.desc||""}</p>${btn(p,stOf(p))}</div></div>`;stage()}
+async function load(){const p=by(G.s),c=ckey(p);const m=await media(p,c);if(G&&G.s==p.slug&&ckey(p)==c){G.m=m;G.k=0;stage()}}
+async function show(s){G={s,m:[],k:0};try{history.replaceState(null,"","#"+s)}catch(e){}view();if(!dlg.open)dlg.showModal();load()}
+const step=d=>{if(G&&G.m.length>1){G.k=(G.k+d+G.m.length)%G.m.length;stage()}};
+dlg.addEventListener("close",()=>{const v=dlg.querySelector("video");if(v)v.pause();G=null;try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}});
+dlg.addEventListener("click",e=>{if(e.target==dlg||e.target.closest("[data-x]"))dlg.close()});
+dlg.addEventListener("click",e=>{const im=e.target.closest(".stage img");if(!im)return;if(im.classList.contains("zm"))im.classList.remove("zm");else{const r=im.getBoundingClientRect();im.style.transformOrigin=((e.clientX-r.left)/r.width*100)+"% "+((e.clientY-r.top)/r.height*100)+"%";im.classList.add("zm")}});
+dlg.addEventListener("pointermove",e=>{const im=dlg.querySelector(".stage img.zm");if(im&&e.pointerType=="mouse"){const r=im.parentNode.getBoundingClientRect();im.style.transformOrigin=((e.clientX-r.left)/r.width*100)+"% "+((e.clientY-r.top)/r.height*100)+"%"}});
+dlg.addEventListener("pointerdown",e=>{gx=e.target.closest("#stg")&&e.target.tagName!="VIDEO"?e.clientX:null});
+dlg.addEventListener("pointerup",e=>{if(gx!=null&&!dlg.querySelector(".stage img.zm")&&Math.abs(e.clientX-gx)>50)step(e.clientX<gx?1:-1);gx=null});
+document.addEventListener("keydown",e=>{if(e.key=="Escape")oc(false);if(dlg.open){if(e.key=="ArrowRight")step(1);if(e.key=="ArrowLeft")step(-1)}});
+document.addEventListener("click",e=>{let b;
+if(b=e.target.closest("[data-cat]")){S.cat=b.dataset.cat;S.fn=null;pills();render()}
+else if(b=e.target.closest("[data-ic]")){const c=ICO[b.dataset.ic][4];S.cat=c.cat||"All";S.fn=c.fn||null;pills();render();toShop()}
+else if(b=e.target.closest("[data-nav]")){S.fn=NAV[b.dataset.nav];S.cat="All";pills();render();toShop()}
+else if(b=e.target.closest("[data-col]")){const s=b.dataset.for;SEL[s]=b.dataset.col;if(G&&G.s==s&&dlg.open){G.m=[];G.k=0;view();load()}refresh(s)}
+else if(b=e.target.closest("[data-add]")){const ok=addCart(b.dataset.add),t=b.textContent;b.textContent=ok?"Added":"All in your cart";setTimeout(()=>b.textContent=t,900)}
+else if(b=e.target.closest("[data-ask]"))ask(b.dataset.ask);
+else if(b=e.target.closest("[data-notify]"))ask(b.dataset.notify,1);
+else if(b=e.target.closest("[data-open]"))show(b.dataset.open);
+else if(b=e.target.closest("[data-g]"))step(+b.dataset.g);
+else if(b=e.target.closest("[data-gk]")){G.k=+b.dataset.gk;stage()}
+else if(b=e.target.closest("[data-q]")){const k=b.dataset.q;if(+b.dataset.d>0){const r=ci(k),n=lf(r.p,r.c);if(n&&cart[k]>=n)return}cart[k]+=+b.dataset.d;if(cart[k]<1)delete cart[k];draw()}
+else if(b=e.target.closest("[data-rm]")){delete cart[b.dataset.rm];draw()}});
+function parseCSV(t){const rows=[];let r=[],c="",q=false;for(let i=0;i<t.length;i++){const ch=t[i];if(q){if(ch=='"'){if(t[i+1]=='"'){c+='"';i++}else q=false}else c+=ch}else if(ch=='"')q=true;else if(ch==",")r.push(c),c="";else if(ch=="\n"||ch=="\r"){if(ch=="\r"&&t[i+1]=="\n")i++;r.push(c);rows.push(r);r=[];c=""}else c+=ch}if(c||r.length){r.push(c);rows.push(r)}return rows}
+const HEX={"magenta pink":"#D81B7A","blush pink":"#F3C9CF","pink":"#F4A6C0","teal":"#2E9C94","black":"#222222","brown":"#7A4E2D","white":"#FFFFFF","blue":"#5B8FD6","purple":"#8E5BB5","grey":"#9AA0A6","gray":"#9AA0A6","red":"#C0392B","green":"#4C9A6A","navy":"#1F3A5F","burgundy":"#7C2332","gold":"#C9A24A","cream":"#F5EBDD"};
+function fromRows(rows){const h=rows[0].map(s=>s.trim().toLowerCase());if(!h.includes("slug")||!h.includes("name"))return[];const g=(r,k)=>(r[h.indexOf(k)]||"").trim(),num=v=>{const n=parseFloat(String(v).replace(/[^\d.]/g,""));return isNaN(n)?0:n},ph=r=>{const v=g(r,"photos");return v===""?undefined:parseInt(v)||0},m=new Map();
+for(const r of rows.slice(1)){const s=g(r,"slug");if(!s)continue;if(!m.has(s))m.set(s,[]);m.get(s).push(r)}
+return[...m].map(([s,rs])=>{const r0=rs[0],old=BUILTIN.find(b=>b.slug==s),vd=rs.map(r=>g(r,"video").toLowerCase());
+const p={slug:s,name:g(r0,"name"),cat:g(r0,"category"),tags:g(r0,"also_in").split(";").map(x=>x.trim()).filter(Boolean),desc:g(r0,"description"),price:num(g(r0,"price")),was:num(g(r0,"old_price")),color:old?old.color:"#E8DDD1",v:vd.some(x=>x=="yes")?true:vd.every(x=>x=="no")?false:undefined};
+if(rs.some(r=>g(r,"colour")))p.cols=rs.filter(r=>g(r,"colour")).map(r=>{const n=g(r,"colour");return{k:n.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,""),n,x:HEX[n.toLowerCase()]||"#B8B0A8",p:num(g(r,"price")),w:num(g(r,"old_price")),s:g(r,"status"),np:ph(r)}});
+else{p.st=g(r0,"status");p.np=ph(r0)}
+return p})}
+function applyData(d){P=d;setCats();cart=Object.fromEntries(Object.entries(cart).filter(([k])=>{const r=ci(k);return r&&r.v.price&&stOf(r.p,r.c)=="in"}).map(([k,q])=>{const r=ci(k),n=lf(r.p,r.c);return[k,n&&q>n?n:q]}));pills();render();buildSpecials();draw()}
+function flush(){if(mediaOn)return;mediaOn=true;document.querySelectorAll(".cover[data-slug]").forEach(e=>delete e.dataset.w);watch()}
+async function loadSheet(){setTimeout(flush,3000);
+if(SHEET_URL)try{const c=localStorage.getItem("alc-sheet");if(c){const d=fromRows(parseCSV(c));if(d.length){applyData(d);flush()}}}catch(e){}
+for(const u of[SHEET_URL,CSV_FILE]){if(!u)continue;try{const r=await fetch(u,{cache:"no-store"});if(!r.ok)throw 0;const t=await r.text(),d=fromRows(parseCSV(t));if(!d.length)throw 0;if(u==SHEET_URL)try{localStorage.setItem("alc-sheet",t)}catch(e){}applyData(d);break}catch(e){}}
+flush()}
+pills();render();draw();buildSpecials();go(0);auto();watch();loadSheet();{const s=location.hash.slice(1);if(by(s))show(s)}
+
+</script></body></html>
