@@ -200,7 +200,7 @@ let P=[{"slug":"god-loves-me-199","name":"God Loves Me Bible","cat":"Toddlers","
 {"slug":"niv-bible","name":"NIV Bible","cat":"NIV Bibles","price":0,"color":"#D9DBDF","cols":[{"k":"white","n":"White","x":"#FFFFFF"},
 {"k":"magenta-pink","n":"Magenta pink","x":"#D81B7A"},
 {"k":"pink","n":"Pink","x":"#F4A6C0"},
-{"k":"black","n":"Black","x":"#222222"}],"desc":"NIV Bible in white, magenta pink, pink or black. Please check availability and price with us."}];const BUILTIN=P;const SHEET_URL="https://docs.google.com/spreadsheets/d/e/2PACX-1vR_6DYSTxpJz8oiIZ0dlwprWja2j0W2skvHf-_fSaZ2GPaQ3cZbcp37j0lvor729PhksOWjGtnNQpEQ/pub?gid=1448720706&single=true&output=csv";const CSV_FILE="products.csv";let mediaOn=false;
+{"k":"black","n":"Black","x":"#222222"}],"desc":"NIV Bible in white, magenta pink, pink or black. Please check availability and price with us."}];const BUILTIN=P;const SHEET_URL="https://docs.google.com/spreadsheets/d/e/2PACX-1vR_6DYSTxpJz8oiIZ0dlwprWja2j0W2skvHf-_fSaZ2GPaQ3cZbcp37j0lvor729PhksOWjGtnNQpEQ/pub?gid=1448720706&single=true&output=csv";const CSV_FILE="";let mediaOn=false;
 const PRIMARY0=["Toddlers","Young Boys","Young Girls","Boys & Girls","Teens","Adults","Combos & Little Books","NIV Bibles"];
 const PILLS0=["Toddlers","Young Boys","Young Girls","Boys & Girls","Teens","Adults","Women's Bibles","Men's Bibles","Combos & Little Books","NIV Bibles"];
 let PRIMARY=PRIMARY0,PILLS=PILLS0;
@@ -325,7 +325,7 @@ function applyData(d){P=d;setCats();cart=Object.fromEntries(Object.entries(cart)
 function flush(){if(mediaOn)return;mediaOn=true;document.querySelectorAll(".cover[data-slug]").forEach(e=>delete e.dataset.w);watch()}
 async function loadSheet(){setTimeout(flush,3000);
 if(SHEET_URL)try{const c=localStorage.getItem("alc-sheet");if(c){const d=fromRows(parseCSV(c));if(d.length){applyData(d);flush()}}}catch(e){}
-for(const u of[SHEET_URL,CSV_FILE]){if(!u)continue;try{const r=await fetch(u,{cache:"no-store"});if(!r.ok)throw 0;const t=await r.text(),d=fromRows(parseCSV(t));if(!d.length)throw 0;if(u==SHEET_URL)try{localStorage.setItem("alc-sheet",t)}catch(e){}applyData(d);break}catch(e){}}
+for(const u of[SHEET_URL,CSV_FILE]){if(!u)continue;try{const r=await fetch(u+(u==SHEET_URL?"&t="+Date.now():""),{cache:"no-store"});if(!r.ok)throw 0;const t=await r.text(),d=fromRows(parseCSV(t));if(!d.length)throw 0;if(u==SHEET_URL)try{localStorage.setItem("alc-sheet",t)}catch(e){}applyData(d);console.log("ALC: products loaded from Google Sheet ("+d.length+")");break}catch(e){console.warn("ALC: sheet load failed, showing saved/built-in products",e)}}
 flush()}
 pills();render();draw();buildSpecials();go(0);auto();watch();loadSheet();{const s=location.hash.slice(1);if(by(s))show(s)}
 
